@@ -156,7 +156,11 @@ void coreiot_task(void *pvParameters){
         }
         client.loop();
         TempHumid receiver;
+        int waterValue;
+        int fanSpeed;
         xQueuePeek(TempHumidQueue, &receiver, 100);
+        xQueuePeek(waterValueQueue, &waterValue, 100);
+        xQueuePeek(fanSpeedQueue, &fanSpeed, 100);
 
         // Sample payload, publish to 'v1/devices/me/telemetry'
         // String payload = "{\"temperature\":" + String(glob_temperature) +  ",\"humidity\":" + String(glob_humidity) + "}";
@@ -171,7 +175,7 @@ void coreiot_task(void *pvParameters){
         // sendTelemetry();
 
         //------Direct connection to device-------//
-        String payload = "{\"temperature\":" + String(receiver.temperature) + ",\"humidity\":" + String(receiver.humidity) + "}";
+        String payload = "{\"temperature\":" + String(receiver.temperature) + ",\"humidity\":" + String(receiver.humidity) + ",\"fan_speed\":" + String((fanSpeed*100)/255) + ",\"ADC\":" + String((waterValue*100)/4095) +"}";
         client.publish("v1/devices/me/telemetry", payload.c_str());
         Serial.println("Published payload: " + payload);
 

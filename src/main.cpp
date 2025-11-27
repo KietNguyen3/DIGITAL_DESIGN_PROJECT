@@ -32,22 +32,21 @@ void setup()
 
 
 
-  xTaskCreate(led_blinky, "Task LED Blink", 2048, NULL, 1, NULL);
-  xTaskCreatePinnedToCore(neo_blinky, "Task NEO Blink", 2048, NULL, 1, NULL, 1);
-  xTaskCreate(temp_humi_monitor, "Task TEMP HUMI Monitor", 8192, NULL, 2, NULL);
-  xTaskCreate(reportTempAndHumidity, "Report T and H", 8192, NULL, 1, &tempHumidTaskHandle);
-  xTaskCreate(waterSensing, "Water sensing", 2048, NULL, 1, NULL);
-  xTaskCreate(reportWaterAmount, "Report Water Amount", 8192, NULL, 1, &waterTaskHandle);
-  
-  xTaskCreate(switchLCD, "Switching messages", 8192, NULL, 1, NULL);
-  // xTaskCreate(printTH, "Print Temp and Humidity", 2048, NULL, 1, NULL);
-  // xTaskCreate(printCondition, "Print Condition", 2048, NULL, 1, NULL);
-
-  // xTaskCreatePinnedToCore(main_server_task, "Task Main Server" ,8192  ,NULL  ,2 , NULL, 0);
-  xTaskCreate( tiny_ml_task, "Tiny ML Task" ,2048  ,NULL  ,2 , NULL);
-  xTaskCreate(coreiot_task, "CoreIOT Task" ,8192  ,NULL  ,2 , NULL);
-  // xTaskCreate(Task_Toogle_BOOT, "Task_Toogle_BOOT", 4096, NULL, 2, NULL);
-  xTaskCreate(fanDrive, "Controling fan", 2048, NULL, 1, NULL);
+  xTaskCreatePinnedToCore(led_blinky, "Task LED Blink", 2048, NULL, 1, NULL, 1);
+  xTaskCreatePinnedToCore(neo_blinky, "Task NEO Blink", 4096, NULL, 6, NULL, 0);
+  // xTaskCreatePinnedToCore(neo_blinky, "Task NEO Blink", 2048, NULL, 6, NULL, 1);
+  xTaskCreatePinnedToCore(temp_humi_monitor, "Task TEMP HUMI Monitor", 8192, NULL, 4, NULL, 1);
+  xTaskCreatePinnedToCore(reportTempAndHumidity, "Report T and H", 8192, NULL, 3, &tempHumidTaskHandle, 1);
+  xTaskCreatePinnedToCore(waterSensing, "Water sensing", 2048, NULL, 4, NULL, 1);
+  xTaskCreatePinnedToCore(reportWaterAmount, "Report Water Amount", 8192, NULL, 3, &waterTaskHandle, 1);
+  xTaskCreatePinnedToCore(switchLCD, "Switching messages", 8192, NULL, 2, NULL, 1);
+  // xTaskCreatePinnedToCore(printTH, "Print Temp and Humidity", 2048, NULL, 1, NULL, 1);
+  // xTaskCreatePinnedToCore(printCondition, "Print Condition", 2048, NULL, 1, NULL, 1);
+  // xTaskCreatePinnedToCore(main_server_task, "Task Main Server" ,8192  ,NULL  ,3 , NULL, 0);
+  // xTaskCreatePinnedToCore(tiny_ml_task, "Tiny ML Task" ,2048  ,NULL  ,3 , NULL, 0);
+  // xTaskCreatePinnedToCore(coreiot_task, "CoreIOT Task" ,8192  ,NULL  ,2 , NULL, 0);
+  // xTaskCreatePinnedToCore(Task_Toogle_BOOT, "Task_Toogle_BOOT", 4096, NULL, 1, NULL, 0);
+  // xTaskCreatePinnedToCore(fanDrive, "Controling fan", 2048, NULL, 2, NULL, 1);
 }
 
 void loop()
